@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apiformat"
+version = "0.1.0"
+description = "A lightweight, framework-agnostic Python package for standardized API responses."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Core Developer"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+django = ["django"]
+fastapi = ["fastapi", "pydantic"]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "mypy>=1.0.0"
+]
+
+[tool.setuptools.packages.find]
+include = ["apiformat*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=apiformat --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["apiformat", "tests"]
+ignore_missing_imports = true
